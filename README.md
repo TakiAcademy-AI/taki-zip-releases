@@ -41,8 +41,7 @@ Gỡ cài đặt: **Settings → Apps → Installed apps → TAKI ZIP → Uninst
 ## Cài đặt trên macOS
 
 1. Mở tệp `.dmg` vừa tải, kéo **TAKI ZIP** vào thư mục **Applications**.
-2. Lần đầu mở: chuột phải vào **TAKI ZIP** trong Applications → **Open**, rồi bấm **Open** lần nữa. Bản cài chưa được Apple ký nên macOS hỏi xác nhận một lần.
-3. Nếu macOS vẫn chặn: vào **System Settings → Privacy & Security**, kéo xuống, bấm **Open Anyway**.
+2. Mở **TAKI ZIP** trực tiếp từ Applications hoặc Launchpad — bản cài macOS đã được **ký số Apple Developer ID và công chứng (Notarized & Stapled)** nên mở ngay không bị Gatekeeper chặn.
 
 ## Cài đặt trên Linux
 
