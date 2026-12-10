@@ -1,0 +1,16 @@
+#!/bin/sh
+# Điểm vào AppImage của TAKI ZIP.
+#   Không tham số → mở cửa sổ. Tham số là lệnh CLI (vd. --version, caps, extract) → chạy CLI.
+#   Tham số là đường dẫn tệp (mở từ trình quản lý tệp) → "gui <tệp>", vì CLI chỉ nhận đường dẫn sau lệnh gui.
+HERE="$(dirname "$(readlink -f "$0")")"
+BIN="$HERE/usr/lib/taki-zip/TAKI ZIP"
+# Ubuntu 24.04+ chặn user namespace của ứng dụng không có hồ sơ AppArmor (AppImage không cài được hồ sơ): khi đó tiến
+# trình Chromium của QtWebEngine không mở được. Giao diện chỉ tải trang local của chính ứng dụng, nên tắt sandbox Chromium.
+if [ "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns 2>/dev/null)" = "1" ]; then
+  export QTWEBENGINE_DISABLE_SANDBOX=1
+fi
+case "$1" in
+  "") exec "$BIN" ;;
+  -*|gui|compress|extract|x|extract-here|list|test|checksum|caps|doctor|preset|watch) exec "$BIN" "$@" ;;
+  *) exec "$BIN" gui "$@" ;;
+esac
