@@ -4,6 +4,10 @@
 
 Thả nhiều gói nén vào một lần, xem trước nơi giải nén và trạng thái từng gói rồi bấm giải nén. Gói nào lỗi thì chạy lại riêng gói đó, các gói khác vẫn chạy bình thường.
 
+![Trang chủ TAKI ZIP](anh/01-trang-chu.png)
+
+Xem thêm ảnh thực tế ở mục [Ảnh chụp ứng dụng](#ảnh-chụp-ứng-dụng).
+
 ## ⬇️ Tải về
 
 **[Tải bản mới nhất](https://github.com/TakiAcademy-AI/taki-zip-releases/releases/latest)**, rồi chọn tệp ở mục **Assets**:
@@ -29,6 +33,17 @@ Không biết máy Mac dùng chip gì: menu Apple → **About This Mac**, dòng 
 | GZ, BZ2, XZ, ZST (một tệp) | Có | Có |
 
 Tên tệp tiếng Việt có dấu được giữ đúng khi nén và giải nén.
+
+## Ảnh chụp ứng dụng
+
+Bấm vào từng ảnh để phóng to cỡ đầy đủ. Dữ liệu trong ảnh là hồ sơ minh họa.
+
+| | |
+|---|---|
+| [![Tạo gói nén và xem trước cây thư mục](anh/02-tao-goi-nen.png)](anh/02-tao-goi-nen.png) **Tạo gói nén và xem trước cây thư mục** | [![Chia gói nhiều phần kèm SHA-256](anh/03-chia-nhieu-phan.png)](anh/03-chia-nhieu-phan.png) **Chia gói nhiều phần kèm SHA-256** |
+| [![Trình xem nội dung gói nén](anh/04-trinh-xem-goi.png)](anh/04-trinh-xem-goi.png) **Duyệt cây thư mục trong gói trước khi giải nén** | [![Xem nhanh văn bản ngay trong gói](anh/05-xem-nhanh-noi-dung.png)](anh/05-xem-nhanh-noi-dung.png) **Xem nhanh nội dung tệp không cần giải nén** |
+| [![Giải nén hàng loạt nhiều định dạng](anh/06-giai-nen-hang-loat.png)](anh/06-giai-nen-hang-loat.png) **Giải nén hàng loạt (ZIP, 7Z, RAR5, bộ nhiều phần)** | [![Kiểm tra an toàn trước khi giải nén](anh/07-kiem-tra-truoc-giai-nen.png)](anh/07-kiem-tra-truoc-giai-nen.png) **Kiểm tra dung lượng, quyền ghi và an toàn trước khi chạy** |
+| [![Đối chiếu mã toàn vẹn SHA-256](anh/08-doi-chieu-sha256.png)](anh/08-doi-chieu-sha256.png) **Kiểm tra toàn vẹn và đối chiếu mã SHA-256** | [![Thư viện Preset ở chế độ tối](anh/09-che-do-toi.png)](anh/09-che-do-toi.png) **Thư viện Preset làm việc và giao diện Chế độ tối** |
 
 ## Cài đặt trên Windows
 
