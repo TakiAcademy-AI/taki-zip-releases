@@ -10,11 +10,13 @@ Thả nhiều gói nén vào một lần, xem trước nơi giải nén và tr�
 
 | Máy | Tệp |
 |---|---|
+| Windows 10/11 (64-bit) | `TAKI-ZIP-Windows-x64-Setup.exe` (bộ cài) hoặc `TAKI-ZIP-Windows-x64-portable.zip` (giải nén là chạy, không cần cài) |
 | macOS, máy chip Apple (M1–M4) | `TAKI-ZIP-macOS-arm64.dmg` |
+| macOS, máy Intel | `TAKI-ZIP-macOS-x86_64.dmg` |
+| Ubuntu, Debian, Linux Mint | `taki-zip_<phiên bản>_amd64.deb` |
+| Các bản Linux khác | `TAKI-ZIP-<phiên bản>-x86_64.AppImage` |
 
-Bản cho Windows, Linux và Mac chip Intel sẽ có sau.
-
-Không biết máy Mac dùng chip gì: menu Apple → **About This Mac**, dòng **Chip** ghi "Apple M…" là chip Apple.
+Không biết máy Mac dùng chip gì: menu Apple → **About This Mac**, dòng **Chip** ghi "Apple M…" thì tải bản arm64, ghi "Intel" thì tải bản x86_64.
 
 ## Làm được gì
 
@@ -28,29 +30,45 @@ Không biết máy Mac dùng chip gì: menu Apple → **About This Mac**, dòng 
 
 Tên tệp tiếng Việt có dấu được giữ đúng khi nén và giải nén.
 
+## Cài đặt trên Windows
+
+1. Mở tệp `TAKI-ZIP-Windows-x64-Setup.exe`. Bộ cài cài cho tài khoản đang dùng, không cần quyền quản trị.
+2. Bộ cài chưa ký số nên Windows hiện "Windows protected your PC": bấm **More info** rồi **Run anyway**.
+3. Ở bước chọn thêm, có thể đưa TAKI ZIP vào menu chuột phải của Explorer (**Nén bằng TAKI ZIP**, **Giải nén tại đây**) và tạo biểu tượng trên màn hình nền.
+
+Gỡ cài đặt: **Settings → Apps → Installed apps → TAKI ZIP → Uninstall**.
+
 ## Cài đặt trên macOS
 
 1. Mở tệp `.dmg` vừa tải, kéo **TAKI ZIP** vào thư mục **Applications**.
 2. Lần đầu mở: chuột phải vào **TAKI ZIP** trong Applications → **Open**, rồi bấm **Open** lần nữa. Bản cài chưa được Apple ký nên macOS hỏi xác nhận một lần.
 3. Nếu macOS vẫn chặn: vào **System Settings → Privacy & Security**, kéo xuống, bấm **Open Anyway**.
 
-Muốn tạo được gói RAR thì cài thêm `rar` của RARLAB (`brew install --cask rar`). TAKI ZIP không tự ghi định dạng RAR.
+## Cài đặt trên Linux
+
+- Ubuntu, Debian, Linux Mint: `sudo apt install ./taki-zip_<phiên bản>_amd64.deb`, rồi mở **TAKI ZIP** từ menu ứng dụng hoặc gõ lệnh `taki-zip`. Gỡ: `sudo apt remove taki-zip`.
+- Bản Linux khác: cho phép chạy tệp AppImage (`chmod +x TAKI-ZIP-*.AppImage`) rồi mở nó. Máy báo thiếu FUSE thì cài `libfuse2` (Ubuntu 22.04) hoặc `libfuse2t64` (Ubuntu 24.04).
+- Chạy được trên Ubuntu 22.04 trở lên và các bản tương đương.
+
+## Đọc và tạo RAR
+
+Bản cài trên mọi máy đã kèm 7-Zip để mở và giải nén RAR, không phải cài thêm. Muốn **tạo** gói RAR thì cần công cụ của RARLAB: Windows cài WinRAR, macOS `brew install --cask rar`, Linux `sudo apt install rar`. TAKI ZIP không tự ghi định dạng RAR.
 
 ## Riêng tư
 
 - Mật khẩu chỉ nằm trong bộ nhớ khi đang xử lý, không ghi vào lịch sử, nhật ký hay báo cáo.
 - Giải nén ra vùng tạm, kiểm tra xong mới đưa vào thư mục đích. Đường dẫn nguy hiểm trong gói nén bị chặn.
-- Dữ liệu ứng dụng nằm ở `~/Library/Application Support/TAKI ZIP`. Cài bản mới đè lên vẫn giữ cài đặt và lịch sử.
+- Dữ liệu ứng dụng nằm ở `%APPDATA%\TAKI ZIP` (Windows), `~/Library/Application Support/TAKI ZIP` (macOS), `~/.local/share/taki-zip` (Linux). Cài bản mới đè lên vẫn giữ cài đặt và lịch sử.
 
 ## Kiểm tra tệp tải về
 
-Mỗi bản phát hành kèm tệp `SHA256SUMS.txt`. Mở Terminal ở thư mục chứa tệp vừa tải rồi chạy:
+Mỗi bản phát hành kèm tệp `SHA256SUMS.txt`. Trên Windows, mở PowerShell ở thư mục chứa tệp vừa tải rồi chạy:
 
-```bash
-shasum -a 256 TAKI-ZIP-macOS-arm64.dmg
+```powershell
+Get-FileHash .\TAKI-ZIP-Windows-x64-Setup.exe -Algorithm SHA256
 ```
 
-Kết quả phải trùng với dòng tương ứng trong `SHA256SUMS.txt`.
+Trên macOS, Linux: `shasum -a 256 <tên tệp>`. Kết quả phải trùng với dòng tương ứng trong `SHA256SUMS.txt`.
 
 ## Thành phần bên thứ ba
 
