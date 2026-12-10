@@ -34,7 +34,7 @@ Tên tệp tiếng Việt có dấu được giữ đúng khi nén và giải n�
 
 1. Mở tệp `TAKI-ZIP-Windows-x64-Setup.exe`. Bộ cài cài cho tài khoản đang dùng, không cần quyền quản trị.
 2. Bộ cài chưa ký số nên Windows hiện "Windows protected your PC": bấm **More info** rồi **Run anyway**.
-3. Ở bước chọn thêm, có thể đưa TAKI ZIP vào menu chuột phải của Explorer (**Nén bằng TAKI ZIP**, **Giải nén tại đây**) và tạo biểu tượng trên màn hình nền.
+3. Ở bước chọn thêm, có thể đưa TAKI ZIP vào menu chuột phải của Explorer (**Nén bằng TAKI ZIP**, **Mở gói bằng TAKI ZIP**, **Giải nén tại đây**, **Giải nén vào…**) và tạo biểu tượng trên màn hình nền.
 
 Gỡ cài đặt: **Settings → Apps → Installed apps → TAKI ZIP → Uninstall**.
 
@@ -52,7 +52,7 @@ Gỡ cài đặt: **Settings → Apps → Installed apps → TAKI ZIP → Uninst
 
 ## Đọc và tạo RAR
 
-Bản cài trên mọi máy đã kèm 7-Zip để mở và giải nén RAR, không phải cài thêm. Muốn **tạo** gói RAR thì cần công cụ của RARLAB: Windows cài WinRAR, macOS `brew install --cask rar`, Linux `sudo apt install rar`. TAKI ZIP không tự ghi định dạng RAR.
+Bản cài trên mọi máy đã kèm 7-Zip để mở và giải nén RAR (kể cả RAR5 có mật khẩu và bộ chia nhiều phần), không phải cài thêm. Muốn **tạo** gói RAR thì cần công cụ `rar` chính hãng của RARLAB: Windows cài WinRAR, Linux `sudo apt install rar`, macOS tải bản dòng lệnh RAR từ trang RARLAB (hoặc dùng ZIP / 7Z có sẵn). TAKI ZIP không tự ghi định dạng RAR.
 
 ## Riêng tư
 

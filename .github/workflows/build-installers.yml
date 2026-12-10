@@ -7,17 +7,17 @@ on:
   workflow_dispatch:
     inputs:
       source_ref:
-        description: "Tag hoặc nhánh của mã nguồn (vd v1.0.0)"
+        description: "Tag hoặc nhánh của mã nguồn (vd v1.0.1)"
         required: true
-        default: v1.0.0
+        default: v1.0.1
       release_tag:
         description: "Bản phát hành ở repo này để đính bản cài vào (chưa có thì tạo mới)"
         required: true
-        default: v1.0.0
+        default: v1.0.1
       targets:
         description: "Nền tảng cần dựng, cách nhau dấu cách: windows linux macos-intel macos-arm64"
         required: true
-        default: "windows linux macos-intel"
+        default: "windows linux macos-intel macos-arm64"
       publish:
         description: "Đính vào bản phát hành sau khi chạy thử đạt"
         type: boolean
@@ -40,7 +40,7 @@ jobs:
       - name: Lấy mã nguồn
         uses: actions/checkout@v4
         with:
-          repository: nguyentatkiem/taki-zip
+          repository: TakiAcademy-AI/taki-zip
           ref: ${{ inputs.source_ref }}
           token: ${{ secrets.SOURCE_TOKEN }}
           path: src
@@ -48,7 +48,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q -e ".[gui,dev]"
-      - run: python -m pytest -q -x tests/test_acceptance.py
+      - run: python -m pytest -q -x tests/test_acceptance.py tests/test_qa_fixes.py tests/test_qa_round2.py
       - run: python scripts/fetch_7zip.py
       - run: pyinstaller --noconfirm --log-level WARN packaging/taki_zip.spec
       - name: Chạy thử bản đóng gói
@@ -93,7 +93,7 @@ jobs:
       - name: Lấy mã nguồn
         uses: actions/checkout@v4
         with:
-          repository: nguyentatkiem/taki-zip
+          repository: TakiAcademy-AI/taki-zip
           ref: ${{ inputs.source_ref }}
           token: ${{ secrets.SOURCE_TOKEN }}
           path: src
@@ -107,7 +107,7 @@ jobs:
       - working-directory: src
         run: |
           pip install -q -e ".[gui,dev]"
-          python -m pytest -q -x tests/test_acceptance.py
+          python -m pytest -q -x tests/test_acceptance.py tests/test_qa_fixes.py tests/test_qa_round2.py
           python scripts/fetch_7zip.py
           pyinstaller --noconfirm --log-level WARN packaging/taki_zip.spec
       - name: Chạy thử bản đóng gói
@@ -154,7 +154,7 @@ jobs:
       - name: Lấy mã nguồn
         uses: actions/checkout@v4
         with:
-          repository: nguyentatkiem/taki-zip
+          repository: TakiAcademy-AI/taki-zip
           ref: ${{ inputs.source_ref }}
           token: ${{ secrets.SOURCE_TOKEN }}
           path: src
@@ -173,7 +173,7 @@ jobs:
       - name: Lấy mã nguồn
         uses: actions/checkout@v4
         with:
-          repository: nguyentatkiem/taki-zip
+          repository: TakiAcademy-AI/taki-zip
           ref: ${{ inputs.source_ref }}
           token: ${{ secrets.SOURCE_TOKEN }}
           path: src
@@ -204,6 +204,7 @@ jobs:
             gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "TAKI ZIP ${TAG#v}" --notes "Bản cài TAKI ZIP ${TAG#v}."
           fi
           gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p SHA256SUMS.txt -O ../old-sums.txt 2>/dev/null || : > ../old-sums.txt
+          rm -f SHA256SUMS.txt
           sha256sum * > ../new-sums.txt
           # Giữ dòng cũ của tệp không dựng lại lần này, thay dòng của tệp vừa dựng
           awk 'NR==FNR { fresh[$2]=1; print; next } !($2 in fresh)' ../new-sums.txt ../old-sums.txt | sort -k2 > SHA256SUMS.txt
